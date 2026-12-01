@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Renewal Quotes | Floridian Policy Pros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2A44;--gold:#C9A227;--ink:#1D2733;--mute:#5A6878;--line:#DCE3EA;--soft:#F4F7FA;--hl:#FFF7E0;--ok:#1F7A4D;--err:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+.bar{height:6px;background:var(--navy);border-bottom:3px solid var(--gold)}
+header{max-width:880px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:54px;object-fit:contain}
+.brand b{font-family:Montserrat,sans-serif;font-size:19px;color:var(--navy);display:block}
+.brand span{font-size:12px;color:var(--gold);font-weight:600}
+.hdr-call{font-size:13px;color:var(--mute);text-align:right}
+.hdr-call a{color:var(--navy);font-weight:700;text-decoration:none;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:8px 20px 48px}
+h1{font-family:Montserrat,sans-serif;color:var(--navy);font-size:26px;line-height:1.25;margin:10px 0 6px}
+h2{font-family:Montserrat,sans-serif;color:var(--navy);font-size:19px;margin:30px 0 10px}
+p.lead{color:var(--mute);margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:#fff}
+.entry{max-width:460px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #B8C4D0;border-radius:8px;font:inherit;font-size:16px}
+input.code{text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:20px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+button.gold,.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+button[disabled]{opacity:.6;cursor:wait}
+.full{width:100%;margin-top:16px}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;display:none}
+.msg.err{display:block;background:#FDECEA;color:var(--err)}
+.msg.ok{display:block;background:#E7F4EC;color:var(--ok)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin-bottom:16px}
+.meta b{color:var(--ink)}
+.meta span{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
+.q.best{border:2px solid var(--gold);background:var(--hl)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:var(--navy);color:#fff;margin:0 6px 8px 0}
+.tag.g{background:var(--gold);color:var(--navy)}
+.q .carrier{font-weight:700;font-size:16px;color:var(--navy)}
+.q .form{font-size:12px;color:var(--mute)}
+.q .price{font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;color:var(--navy);margin-top:8px}
+.q .price small{font-family:Inter;font-weight:500;font-size:13px;color:var(--mute)}
+.q .mo{font-size:14px;color:var(--ink)}
+.q .note{font-size:13px;color:var(--mute);margin-top:8px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;color:var(--ink)}
+thead th{background:var(--soft);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+td.hl,th.hl{background:var(--hl);font-weight:700}
+tr:last-child td{border-bottom:0}
+.flood{margin-top:14px;background:#EEF4FA;border-radius:10px;padding:14px 16px;font-size:14px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.act h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.act p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.callrow{display:flex;gap:10px;flex-wrap:wrap}
+.checkup{background:var(--navy);color:#fff;border-radius:10px;padding:20px}
+.checkup h3{color:var(--gold);font-family:Montserrat,sans-serif;margin:0 0 6px}
+.checkup p{color:#DCE6F0;font-size:14px;margin:0 0 12px}
+.checkup label{color:#fff}
+.drop{border:2px dashed #7F95AC;border-radius:10px;padding:18px;text-align:center;color:#DCE6F0;cursor:pointer}
+.drop.has{border-color:var(--gold);color:#fff}
+.disc{font-size:12px;color:var(--mute);margin-top:28px;line-height:1.55}
+.hidden{display:none!important}
+.expired{background:#FFF4E5;border:1px solid #F0C36D;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-top:1px solid var(--line)}
+@media (max-width:560px){h1{font-size:22px}.hdr-call{text-align:left}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="brand"><img src="__LOGO__" alt="Floridian Policy Pros logo"><div><b>Floridian Policy Pros</b><span>Shining light on all your insurance needs</span></div></div>
+  <div class="hdr-call">Questions? Call or text<br><a href="tel:+15617770777">561-777-0777</a></div>
+</header>
+<main>
+  <section id="entry">
+    <h1>See your renewal quotes</h1>
+    <p class="lead">Enter the code printed on your letter to see every quote I ran for your home.</p>
+    <div class="card entry">
+      <form id="codeForm" autocomplete="off">
+        <label for="code">Your code</label>
+        <input id="code" class="code" placeholder="SMITH123" maxlength="40" autocapitalize="characters" spellcheck="false">
+        <div class="hint">Your last name plus your house number, no spaces. Example: Smith at 123 Main St is SMITH123.</div>
+        <button class="full" id="go" type="submit">Show my quotes</button>
+        <div class="msg" id="codeMsg"></div>
+      </form>
+    </div>
+    <p class="hint" style="margin-top:16px">No code or lost the letter? Call or text 561-777-0777.</p>
+  </section>
+
+  <section id="result" class="hidden">
+    <h1 id="rTitle"></h1>
+    <p class="lead" id="rLead"></p>
+    <div id="expired" class="expired hidden"></div>
+    <div class="meta" id="rMeta"></div>
+    <div class="grid" id="cards"></div>
+
+    <h2>Coverage side by side</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+    <div class="flood hidden" id="flood"></div>
+
+    <h2>What would you like to do?</h2>
+    <div class="actions">
+      <div class="card act">
+        <h3>Lock in a quote</h3>
+        <p>Pick the quote you want. I'll confirm the details with you, then bind it and update your mortgage company if you have one.</p>
+        <form id="bindForm">
+          <label for="bCarrier">Quote</label>
+          <select id="bCarrier"></select>
+          <label for="bPhone">Best phone number</label>
+          <input id="bPhone" type="tel" inputmode="tel" placeholder="561-555-0123" required>
+          <label for="bTime">Best time to reach you</label>
+          <select id="bTime"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Text me instead</option></select>
+          <button class="full gold" type="submit">Request this quote</button>
+          <div class="msg" id="bindMsg"></div>
+        </form>
+      </div>
+      <div class="card act">
+        <h3>Talk it over</h3>
+        <p>Questions about a coverage or the price? Call or text me directly.</p>
+        <div class="callrow">
+          <a class="btn" href="tel:+15617770777">Call 561-777-0777</a>
+          <a class="btn ghost" id="smsBtn" href="sms:+15617770777">Text me</a>
+        </div>
+        <p style="margin-top:14px">Ask about bundling your auto policy for a multi-policy discount where offered.</p>
+      </div>
+    </div>
+
+    <h2>Free Policy Checkup</h2>
+    <div class="checkup">
+      <h3>Send me your current declarations page</h3>
+      <p>I'll explain in plain English what your policy covers, flag possible gaps, and line it up against these quotes. No cost, no obligation. A photo of the page is fine.</p>
+      <form id="decForm">
+        <label class="drop" id="drop" for="decFile">Tap to choose your dec page (PDF or photo, up to 15 MB)</label>
+        <input id="decFile" type="file" accept="application/pdf,image/*" multiple class="hidden">
+        <label for="dPhone">Phone or email for your results</label>
+        <input id="dPhone" placeholder="561-555-0123 or you@email.com" required>
+        <button class="full gold" type="submit">Send for my free checkup</button>
+        <div class="msg" id="decMsg"></div>
+      </form>
+    </div>
+
+    <p class="disc" id="disc"></p>
+  </section>
+</main>
+<footer>Floridian Policy Pros · 800 S. Congress Ave., West Palm Beach, FL 33406 · 561-777-0777<br>Carlos Sevilla, Licensed Florida Insurance Agent, License P204302</footer>
+<script>
+(function(){
+var CODE="",DATA=null;
+function $(i){return document.getElementById(i)}
+function norm(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function money(n){if(n===null||n===undefined||n==="")return "";if(typeof n==="string"&&!/^[\d.,$\s]+$/.test(n))return n;var v=Number(String(n).replace(/[$,]/g,""));if(isNaN(v))return String(n);return "$"+v.toLocaleString("en-US",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})}
+function mo(n){var v=Number(String(n).replace(/[$,]/g,""));return isNaN(v)?"":"$"+(v/12).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dt(s){if(!s)return "";var d=new Date(s+"T12:00:00");return isNaN(d)?s:d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function show(el,cls,txt){el.className="msg "+cls;el.textContent=txt}
+async function post(path,body){var r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});var j={};try{j=await r.json()}catch(e){}j.status=r.status;return j}
+
+async function lookup(code){
+  var m=$("codeMsg"),b=$("go");code=norm(code);
+  if(code.length<4){show(m,"err","Please enter the code from your letter.");return}
+  b.disabled=true;b.textContent="Looking up...";
+  try{
+    var j=await post("/api/renewal/lookup",{code:code});
+    if(j.ok){CODE=code;DATA=j.data;render(j);return}
+    show(m,"err",j.error||"We couldn't find that code. Check the letter, or call or text 561-777-0777.");
+  }catch(e){show(m,"err","Something went wrong. Please try again, or call or text 561-777-0777.")}
+  finally{b.disabled=false;b.textContent="Show my quotes"}
+}
+
+var ROWS=[["Annual premium","annual",1],["Monthly (annual ÷ 12)","_mo",0],["Dwelling","dwelling",1],["Other structures","other",1],["Personal property","pp",1],["Loss of use","lou",1],["Liability","liability",1],["Hurricane deductible","hurr_ded",0],["All other perils deductible","aop_ded",1],["Ordinance or law","ordinance",0],["Water backup","water_backup",1]];
+
+function render(j){
+  var d=j.data,qs=(d.quotes||[]).slice().sort(function(a,b){return Number(a.annual)-Number(b.annual)});
+  $("entry").classList.add("hidden");$("result").classList.remove("hidden");
+  $("rTitle").textContent="Your quotes for "+d.street;
+  $("rLead").textContent=d.advisor_note||("I shopped "+qs.length+" carriers for your renewal. Here is what came back, lowest price first.");
+  var meta=[];if(d.renewal)meta.push("<span>Your renewal: <b>"+esc(dt(d.renewal))+"</b></span>");if(d.quote_date)meta.push("<span>Quoted: <b>"+esc(dt(d.quote_date))+"</b></span>");if(d.valid_thru)meta.push("<span>Good through: <b>"+esc(dt(d.valid_thru))+"</b></span>");
+  $("rMeta").innerHTML=meta.join("");
+  if(j.expired){var e=$("expired");e.classList.remove("hidden");e.innerHTML="<b>These prices expired on "+esc(dt(d.valid_thru))+".</b> Rates change, so call or text 561-777-0777 and I'll rerun them for you today. The free Policy Checkup below still works.";}
+  var c="";qs.forEach(function(q,i){
+    c+='<div class="q'+(i===0?" best":"")+'">'+(i===0?'<span class="tag g">Lowest price</span>':"")+(q.recommended?'<span class="tag">My pick</span>':"")+
+    '<div class="carrier">'+esc(q.carrier)+'</div><div class="form">'+esc(q.form||"")+'</div>'+
+    '<div class="price">'+money(q.annual)+' <small>/year</small></div><div class="mo">about '+mo(q.annual)+' a month</div>'+
+    (q.note?'<div class="note">'+esc(q.note)+'</div>':"")+'</div>';
+  });
+  $("cards").innerHTML=c;
+  var t="<thead><tr><th>Coverage</th>";qs.forEach(function(q,i){t+='<th class="'+(i===0?"hl":"")+'">'+esc(q.carrier)+"</th>"});t+="</tr></thead><tbody>";
+  ROWS.forEach(function(r){t+="<tr><td>"+r[0]+"</td>";qs.forEach(function(q,i){var v=r[1]==="_mo"?mo(q.annual):(r[2]?money(q[r[1]]):esc(q[r[1]]||""));t+='<td class="'+(i===0?"hl":"")+'">'+(v||"None")+"</td>"});t+="</tr>"});
+  $("tbl").innerHTML=t+"</tbody>";
+  if(d.flood){var f=d.flood,fl=$("flood");fl.classList.remove("hidden");
+    fl.innerHTML=f.annual?"<b>Flood (separate policy):</b> "+esc(f.carrier)+" · "+money(f.annual)+"/year (about "+mo(f.annual)+"/month) · "+money(f.bldg)+" building"+(f.contents?" · "+money(f.contents)+" contents":"")+(f.zone?" · Zone "+esc(f.zone):"")+(f.note?"<br>"+esc(f.note):""):"<b>Flood (separate policy):</b> "+esc(f.note||"Ask me for a flood quote.");}
+  var o="";qs.forEach(function(q){o+="<option>"+esc(q.carrier)+" · "+money(q.annual)+"/yr</option>"});if(d.flood&&d.flood.annual)o+="<option>"+esc(d.flood.carrier)+" flood · "+money(d.flood.annual)+"/yr</option>";
+  if(d.flood&&d.flood.annual&&qs[0])o+="<option>"+esc(qs[0].carrier)+" + "+esc(d.flood.carrier)+" flood</option>";
+  $("bCarrier").innerHTML=o;
+  $("smsBtn").href="sms:+15617770777"+(/iPhone|iPad/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent("Hi Carlos, question about my renewal quotes (code "+CODE+").");
+  $("disc").textContent="Premiums are actual quotes from each carrier as of "+dt(d.quote_date)+", good through "+dt(d.valid_thru)+", based on the property information on file, which will be verified before binding. Rates can change before binding. Monthly figures are the annual premium divided by 12; carrier installment plans may include fees. The final premium is set when the carrier underwrites your application and may increase or decrease based on your claims history, your credit-based insurance score where the carrier uses one, and verification of the home's condition and features. A Policy Checkup is based on your declarations page only; your policy contract governs coverage. This page is not a binder or proof of coverage. Bundling discounts are available where offered.";
+  window.scrollTo(0,0);
+}
+
+$("codeForm").addEventListener("submit",function(e){e.preventDefault();lookup($("code").value)});
+
+$("bindForm").addEventListener("submit",async function(e){e.preventDefault();var m=$("bindMsg"),b=e.target.querySelector("button");
+  var ph=$("bPhone").value.trim();if(ph.replace(/\D/g,"").length<10){show(m,"err","Please enter a 10-digit phone number.");return}
+  b.disabled=true;try{var j=await post("/api/renewal/action",{code:CODE,type:"bind",choice:$("bCarrier").value,phone:ph,besttime:$("bTime").value});
+  if(j.ok){show(m,"ok","Got it. I'll reach out "+($("bTime").value==="Text me instead"?"by text":"by phone")+" to confirm the details before anything is bound.");b.textContent="Request sent"}else{show(m,"err",j.error||"That didn't go through. Please call or text 561-777-0777.");b.disabled=false}}
+  catch(x){show(m,"err","That didn't go through. Please call or text 561-777-0777.");b.disabled=false}});
+
+var FILES=[];
+$("decFile").addEventListener("change",function(){FILES=Array.prototype.slice.call(this.files||[]);var d=$("drop");if(FILES.length){d.classList.add("has");d.textContent=FILES.map(function(f){return f.name}).join(", ")+" (tap to change)"}});
+function b64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(f)})}
+async function shrink(f){if(!/^image\//.test(f.type)||f.size<1500000)return {name:f.name,type:f.type||"application/octet-stream",b64:await b64(f)};
+  try{var img=await createImageBitmap(f),s=Math.min(1,2000/Math.max(img.width,img.height)),cv=document.createElement("canvas");cv.width=img.width*s;cv.height=img.height*s;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  var u=cv.toDataURL("image/jpeg",0.85);return {name:f.name.replace(/\.[^.]+$/,"")+".jpg",type:"image/jpeg",b64:u.split(",")[1]}}catch(e){return {name:f.name,type:f.type,b64:await b64(f)}}}
+$("decForm").addEventListener("submit",async function(e){e.preventDefault();var m=$("decMsg"),b=e.target.querySelector("button");
+  if(!FILES.length){show(m,"err","Please choose your declarations page first.");return}
+  var tot=FILES.reduce(function(a,f){return a+f.size},0);if(tot>15*1024*1024&&!FILES.every(function(f){return /^image\//.test(f.type)})){show(m,"err","Those files are over 15 MB. Try a photo of the page instead.");return}
+  var ct=$("dPhone").value.trim();if(ct.length<7){show(m,"err","Please add a phone number or email so I can send your results.");return}
+  b.disabled=true;b.textContent="Sending...";
+  try{var files=[];for(var i=0;i<FILES.length&&i<4;i++)files.push(await shrink(FILES[i]));
+  var j=await post("/api/renewal/action",{code:CODE,type:"checkup",contact:ct,files:files});
+  if(j.ok){show(m,"ok","Received. I'll review your policy and send your plain-English checkup, usually within one business day.");b.textContent="Sent"}else{show(m,"err",j.error||"Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Send for my free checkup"}}
+  catch(x){show(m,"err","Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Send for my free checkup"}});
+
+var qc=new URLSearchParams(location.search).get("c");if(qc){$("code").value=norm(qc);history.replaceState(null,"",location.pathname);lookup(qc)}
+})();
+</script>
+</body>
+</html>

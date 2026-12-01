@@ -100,6 +100,8 @@ const routes = {
 };
 const PAGES = {};
 for (const [r,f] of Object.entries(routes)) PAGES[r] = Buffer.from(load(f),'utf8').toString('base64');
+// Renewal quote page: served as-is (no intake-form patches), logo injected
+PAGES["/renewal"] = Buffer.from(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo),'utf8').toString('base64');
 
 const worker = `const PAGES = ${JSON.stringify(PAGES)};
 const SUMMARY_PROMPT = ${JSON.stringify(prompt)};
@@ -112,6 +114,8 @@ export default {
     let p = url.pathname.replace(/\\/+$/,"") || "/";
     let agent = "carlos";
     if (p === "/s" || p.indexOf("/s/") === 0) { agent = "samantha"; p = p.slice(2) || "/"; }
+    if (p === "/api/renewal/lookup") return rnLookup(request, env, ctx);
+    if (p === "/api/renewal/action") return rnAction(request, env, ctx);
     if (p === "/api/submit") return handleSubmit(request, env, ctx);
     if (p === "/api/partner") return handlePartner(request, env);
     if (p === "/api/debug") {
@@ -368,5 +372,5 @@ function wordDoc(text, client, addr, formType){
 function j(o,s=200){ return new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json"}}); }
 `;
 fs.mkdirSync('dist',{recursive:true});
-fs.writeFileSync('dist/worker.js', worker);
+fs.writeFileSync('dist/worker.js', worker + fs.readFileSync('renewal-api.js','utf8'));
 console.log('Built dist/worker.js —', worker.length, 'bytes,', Object.keys(routes).length, 'routes + /api/submit');
