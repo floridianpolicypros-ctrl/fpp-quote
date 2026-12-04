@@ -74,6 +74,12 @@ tr:last-child td{border-bottom:0}
 .expired{background:#FFF4E5;border:1px solid #F0C36D;border-radius:10px;padding:14px 16px;margin-bottom:16px}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-top:1px solid var(--line)}
 @media (max-width:560px){h1{font-size:22px}.hdr-call{text-align:left}}
+.cmp{margin-top:22px;border:2px solid var(--gold);background:var(--hl)}
+.cmp h2{margin:0 0 6px}
+.cmp form{max-width:460px}
+.cres{margin-top:14px;padding:14px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.cres b.big{font-family:Montserrat,sans-serif;font-size:22px;color:var(--navy);display:block;margin:2px 0}
+.cres .callrow{margin-top:10px}
 </style>
 </head>
 <body>
@@ -105,14 +111,27 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
     <div class="meta" id="rMeta"></div>
     <div class="grid" id="cards"></div>
 
+    <div class="card cmp" id="cmp">
+      <h2>Compare your renewal</h2>
+      <p style="margin:0">Type the yearly premium from your renewal notice and see the difference right away.</p>
+      <form id="cmpForm" autocomplete="off">
+        <label for="cAmt">Your renewal premium, per year</label>
+        <input id="cAmt" inputmode="decimal" placeholder="$4,200" maxlength="12">
+        <button class="full" type="submit">Compare</button>
+        <div class="msg" id="cmpMsg"></div>
+      </form>
+      <div id="cmpOut" class="cres hidden"></div>
+      <p class="hint">Compares price only; coverage may differ. Your declarations page tells us for sure.</p>
+    </div>
+
     <h2>Coverage side by side</h2>
     <div class="tblwrap"><table id="tbl"></table></div>
     <div class="flood hidden" id="flood"></div>
 
     <h2>What would you like to do?</h2>
     <div class="actions">
-      <div class="card act">
-        <h3>Lock in a quote</h3>
+      <div class="card act" id="bindCard">
+        <h3>Start with this quote</h3>
         <p>Pick the quote you want. I'll confirm the details with you, then bind it and update your mortgage company if you have one.</p>
         <form id="bindForm">
           <label for="bCarrier">Quote</label>
@@ -136,7 +155,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
       </div>
     </div>
 
-    <h2>Free Policy Checkup</h2>
+    <h2 id="checkupH">Free Policy Checkup</h2>
     <div class="checkup">
       <h3>Send me your current declarations page</h3>
       <p>I'll explain in plain English what your policy covers, flag possible gaps, and line it up against these quotes. No cost, no obligation. A photo of the page is fine.</p>
@@ -180,8 +199,9 @@ async function lookup(code){
 
 var ROWS=[["Annual premium","annual",1],["Monthly (annual ÷ 12)","_mo",0],["Dwelling","dwelling",1],["Other structures","other",1],["Personal property","pp",1],["Loss of use","lou",1],["Liability","liability",1],["Hurricane deductible","hurr_ded",0],["All other perils deductible","aop_ded",1],["Ordinance or law","ordinance",0],["Water backup","water_backup",1]];
 
+var QS=[];
 function render(j){
-  var d=j.data,qs=(d.quotes||[]).slice().sort(function(a,b){return Number(a.annual)-Number(b.annual)});
+  var d=j.data,qs=(d.quotes||[]).slice().sort(function(a,b){return Number(a.annual)-Number(b.annual)});QS=qs;
   $("entry").classList.add("hidden");$("result").classList.remove("hidden");
   $("rTitle").textContent="Your quotes for "+d.street;
   $("rLead").textContent=d.advisor_note||("I shopped "+qs.length+" carriers for your renewal. Here is what came back, lowest price first.");
@@ -207,6 +227,25 @@ function render(j){
   $("disc").textContent="Premiums are actual quotes from each carrier as of "+dt(d.quote_date)+", good through "+dt(d.valid_thru)+", based on the property information on file, which will be verified before binding. Rates can change before binding. Monthly figures are the annual premium divided by 12; carrier installment plans may include fees. The final premium is set when the carrier underwrites your application and may increase or decrease based on your claims history, your credit-based insurance score where the carrier uses one, and verification of the home's condition and features. A Policy Checkup is based on your declarations page only; your policy contract governs coverage. This page is not a binder or proof of coverage. Bundling discounts are available where offered.";
   window.scrollTo(0,0);
 }
+
+$("cmpForm").addEventListener("submit",function(e){e.preventDefault();var m=$("cmpMsg"),o=$("cmpOut");m.className="msg";
+  var raw=$("cAmt").value,v=Number(String(raw).replace(/[$,\s]/g,""));
+  if(!QS.length)return;
+  if(isNaN(v)||v<300||v>100000){show(m,"err","Please enter the yearly amount from your renewal notice, for example 4,200.");o.classList.add("hidden");return}
+  var q=QS[0],best=Number(q.annual),diff=Math.round((v-best)*100)/100;
+  o.classList.remove("hidden");
+  if(diff>0){
+    o.innerHTML="Your renewal is<b class='big'>"+money(diff)+" a year more</b>than the lowest price I found ("+esc(q.carrier)+", "+money(best)+"/year). That is "+mo(diff)+" a month."+
+      "<div class='callrow'><a class='btn gold' href='#bindCard' id='cStart'>Start with this quote</a><a class='btn ghost' href='tel:+15617770777'>Call 561-777-0777</a></div>"+
+      "<p class='hint'>Price only. Before you switch, I'll check that the coverage matches what you have now.</p>";
+    var bc=$("bCarrier");for(var i=0;i<bc.options.length;i++){if(bc.options[i].text.indexOf(q.carrier)===0){bc.selectedIndex=i;break}}
+  }else{
+    o.innerHTML="Your renewal is <b>at or below</b> the lowest price I found ("+money(best)+"/year)."+
+      "<p style='margin:8px 0 0'>Price is only half of it. Send me your declarations page and I'll check your coverage for gaps, free.</p>"+
+      "<div class='callrow'><a class='btn gold' href='#checkupH'>Free Policy Checkup</a></div>";
+  }
+  post("/api/renewal/action",{code:CODE,type:"compare",amount:v}).catch(function(){});
+});
 
 $("codeForm").addEventListener("submit",function(e){e.preventDefault();lookup($("code").value)});
 

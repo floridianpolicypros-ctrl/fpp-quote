@@ -80,6 +80,18 @@ async function rnAction(request, env, ctx){
       "<br><br>Confirm details, then bind. Update EZLynx and the Renewal Pipeline workbook.");
     return j({ok:true});
   }
+  if (body.type === "compare") {
+    const amt = Number(body.amount);
+    if (!(amt >= 300 && amt <= 100000)) return j({ok:false,error:"Bad amount"},400);
+    const qs = (data.quotes||[]).map(q=>Number(q.annual)).filter(n=>n>0).sort((a,b)=>a-b);
+    const best = qs[0]||0, diff = Math.round((amt-best)*100)/100;
+    await env.RENEWAL_DB.prepare("INSERT INTO events (code,type,detail) VALUES (?,?,?)").bind(code,"compare",amt.toFixed(2)+" | diff "+diff.toFixed(2)).run();
+    await rnAlert(env, "Renewal price entered: "+(row.client||code)+" $"+amt.toFixed(2),
+      "<b>"+who+"</b> ("+rnEsc(code)+") typed their current renewal premium for "+addr+": <b>$"+amt.toFixed(2)+"</b>.<br>"+
+      "Lowest quote: $"+best.toFixed(2)+". Difference: <b>$"+diff.toFixed(2)+"</b> "+(diff>0?"(their renewal is higher)":"(their renewal is lower or equal)")+".<br>"+
+      "Price only; coverage not compared yet. Log it in the Renewal Pipeline workbook.");
+    return j({ok:true});
+  }
   if (body.type === "checkup") {
     const contact = String(body.contact||"").slice(0,120);
     const files = Array.isArray(body.files) ? body.files.slice(0,4) : [];
