@@ -80,6 +80,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
 .cres{margin-top:14px;padding:14px;border-radius:8px;background:#fff;border:1px solid var(--line)}
 .cres b.big{font-family:Montserrat,sans-serif;font-size:22px;color:var(--navy);display:block;margin:2px 0}
 .cres .callrow{margin-top:10px}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px}
+.chk label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0;font-size:14px}
+.chk input{width:auto}
+.actions3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px;margin-right:6px}
+#decOut{background:#fff;color:var(--ink);border-radius:10px;padding:14px;margin-top:14px}
+#decOut p{color:var(--ink);font-size:14px}
+#decOut td,#decOut th{color:var(--ink);white-space:normal;overflow-wrap:anywhere;font-size:13px;padding:7px 4px;vertical-align:top}
+#decOut table{min-width:0}
+#decOut table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin-top:8px}
+#decOut a:not(.btn){color:var(--navy)}
+#decOut td,#decOut th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+#decOut .flag{color:var(--err);font-weight:600}
+.draft{background:#FFF4D6;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -129,10 +143,10 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
     <div class="flood hidden" id="flood"></div>
 
     <h2>What would you like to do?</h2>
-    <div class="actions">
+    <div class="actions3">
       <div class="card act" id="bindCard">
-        <h3>Start with this quote</h3>
-        <p>Pick the quote you want. I'll confirm the details with you, then bind it and update your mortgage company if you have one.</p>
+        <h3><span class="num">1</span>Start with this quote</h3>
+        <p>Pick the quote you want. I'll call to confirm the details before anything is bound, then update your mortgage company if you have one.</p>
         <form id="bindForm">
           <label for="bCarrier">Quote</label>
           <select id="bCarrier"></select>
@@ -144,29 +158,53 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
           <div class="msg" id="bindMsg"></div>
         </form>
       </div>
+      <div class="card act" id="custCard">
+        <h3><span class="num">2</span>Request changes</h3>
+        <p>Want a different deductible or more coverage? Tell me what to change and I'll re-run it.</p>
+        <form id="custForm">
+          <div class="chk">
+            <label><input type="checkbox" value="Lower hurricane deductible (2%)"> Lower hurricane deductible</label>
+            <label><input type="checkbox" value="Add water backup"> Add water backup</label>
+            <label><input type="checkbox" value="Raise liability"> Raise liability</label>
+            <label><input type="checkbox" value="More personal property"> More personal property</label>
+            <label><input type="checkbox" value="Change dwelling amount"> Change dwelling amount</label>
+            <label><input type="checkbox" value="Add flood quote"> Add flood quote</label>
+            <label><input type="checkbox" value="Quote my auto too"> Quote my auto too</label>
+          </div>
+          <label for="cNotes">Anything else</label>
+          <textarea id="cNotes" rows="2" maxlength="800" placeholder="Example: match my current $500,000 liability"></textarea>
+          <label for="cPhone">Best phone number</label>
+          <input id="cPhone" type="tel" inputmode="tel" placeholder="561-555-0123" required>
+          <label for="cTime">Best time to reach you</label>
+          <select id="cTime"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Text me instead</option></select>
+          <button class="full" type="submit">Send my changes</button>
+          <div class="msg" id="custMsg"></div>
+        </form>
+      </div>
       <div class="card act">
-        <h3>Talk it over</h3>
-        <p>Questions about a coverage or the price? Call or text me directly.</p>
-        <div class="callrow">
+        <h3><span class="num">3</span>Apples-to-apples comparison</h3>
+        <p>Upload a photo or PDF of your current declarations page. You'll see your policy next to these quotes, coverage by coverage, in about a minute.</p>
+        <a class="btn gold full" href="#checkupH">Upload my declarations page</a>
+        <div class="callrow" style="margin-top:12px">
           <a class="btn" href="tel:+15617770777">Call 561-777-0777</a>
           <a class="btn ghost" id="smsBtn" href="sms:+15617770777">Text me</a>
         </div>
-        <p style="margin-top:14px">Ask about bundling your auto policy for a multi-policy discount where offered.</p>
       </div>
     </div>
 
-    <h2 id="checkupH">Free Policy Checkup</h2>
+    <h2 id="checkupH">Apples-to-apples comparison</h2>
     <div class="checkup">
-      <h3>Send me your current declarations page</h3>
-      <p>I'll explain in plain English what your policy covers, flag possible gaps, and line it up against these quotes. No cost, no obligation. A photo of the page is fine.</p>
+      <h3>Upload your current declarations page</h3>
+      <p>I'll read your page and line your current policy up against these quotes, coverage by coverage, so you can see where they match and where they don't. No cost, no obligation. A clear photo is fine.</p>
       <form id="decForm">
         <label class="drop" id="drop" for="decFile">Tap to choose your dec page (PDF or photo, up to 15 MB)</label>
         <input id="decFile" type="file" accept="application/pdf,image/*" multiple class="hidden">
         <label for="dPhone">Phone or email for your results</label>
         <input id="dPhone" placeholder="561-555-0123 or you@email.com" required>
-        <button class="full gold" type="submit">Send for my free checkup</button>
+        <button class="full gold" type="submit">Compare my policy</button>
         <div class="msg" id="decMsg"></div>
       </form>
+      <div id="decOut" class="hidden"></div>
     </div>
 
     <p class="disc" id="disc"></p>
@@ -241,11 +279,45 @@ $("cmpForm").addEventListener("submit",function(e){e.preventDefault();var m=$("c
     var bc=$("bCarrier");for(var i=0;i<bc.options.length;i++){if(bc.options[i].text.indexOf(q.carrier)===0){bc.selectedIndex=i;break}}
   }else{
     o.innerHTML="Your renewal is <b>at or below</b> the lowest price I found ("+money(best)+"/year)."+
-      "<p style='margin:8px 0 0'>Price is only half of it. Send me your declarations page and I'll check your coverage for gaps, free.</p>"+
-      "<div class='callrow'><a class='btn gold' href='#checkupH'>Free Policy Checkup</a></div>";
+      "<p style='margin:8px 0 0'>Price is only half of it. Upload your declarations page and I'll line your coverage up against these quotes, free.</p>"+
+      "<div class='callrow'><a class='btn gold' href='#checkupH'>Compare apples to apples</a></div>";
   }
   post("/api/renewal/action",{code:CODE,type:"compare",amount:v}).catch(function(){});
 });
+
+$("custForm").addEventListener("submit",async function(e){e.preventDefault();var m=$("custMsg"),b=e.target.querySelector("button");
+  var ch=Array.prototype.slice.call(e.target.querySelectorAll(".chk input:checked")).map(function(x){return x.value});
+  var notes=$("cNotes").value.trim(),ph=$("cPhone").value.trim();
+  if(!ch.length&&!notes){show(m,"err","Pick at least one change or add a note.");return}
+  if(ph.replace(/\D/g,"").length<10){show(m,"err","Please enter a 10-digit phone number.");return}
+  b.disabled=true;try{var j=await post("/api/renewal/action",{code:CODE,type:"customize",changes:ch,notes:notes,phone:ph,besttime:$("cTime").value});
+  if(j.ok){show(m,"ok","Got it. I'll re-run your quote with those changes and reach out "+($("cTime").value==="Text me instead"?"by text":"by phone")+".");b.textContent="Changes sent"}else{show(m,"err",j.error||"That didn't go through. Please call or text 561-777-0777.");b.disabled=false}}
+  catch(x){show(m,"err","That didn't go through. Please call or text 561-777-0777.");b.disabled=false}});
+
+function n(v){return v===null||v===undefined||v===""?null:Number(v)}
+function showDec(d){
+  var o=$("decOut"),q=QS[0];if(!q||!d){return}
+  var rows=[["Annual premium","annual","price"],["Dwelling","dwelling","hi"],["Other structures","other","hi"],["Personal property","pp","hi"],["Loss of use","lou","hi"],["Liability","liability","hi"],["Hurricane deductible","hurr_ded","ded"],["All other perils deductible","aop_ded","lo"],["Ordinance or law","ordinance","txt"],["Water backup","water_backup","hi"]];
+  var flags=[],t="<table><tr><th>Coverage</th><th>Your current policy</th><th>"+esc(q.carrier)+"</th></tr>";
+  rows.forEach(function(r){var mine=d[r[1]],ours=q[r[1]],f="";
+    var mv=mine===null||mine===undefined?"<i>not found</i>":(typeof mine==="number"?money(mine):esc(mine));
+    var ov=(r[1]==="water_backup"&&!ours)?"None":(typeof ours==="number"?money(ours):esc(ours||"None"));
+    if(r[2]==="hi"&&n(mine)!==null){var on=n(ours)||0;if(on<n(mine)){f="flag";flags.push(r[0]+": quote is lower than what you have")}}
+    if(r[2]==="lo"&&n(mine)!==null&&n(ours)!==null&&n(ours)>n(mine)){f="flag";flags.push(r[0]+": quote is higher than yours")}
+    if(r[2]==="txt"&&r[1]==="ordinance"){var mp=parseFloat(String(mine||"")),op=parseFloat(String(ours||""));if(!isNaN(mp)&&!isNaN(op)&&op<mp){f="flag";flags.push("Ordinance or law: quote is "+op+"%, yours is "+mp+"%")}}
+    if(r[2]==="ded"&&d.hurr_pct!==null&&d.hurr_pct!==undefined){var qp=parseFloat(String(ours||""));if(!isNaN(qp)&&qp>d.hurr_pct){f="flag";flags.push("Hurricane deductible: quote is "+qp+"%, yours is "+d.hurr_pct+"%")}}
+    t+="<tr><td>"+r[0]+"</td><td>"+mv+"</td><td class='"+f+"'>"+ov+"</td></tr>"});
+  t+="</table>";
+  var head="";
+  if(n(d.annual)!==null){var diff=Math.round((n(d.annual)-Number(q.annual))*100)/100;
+    head=diff>0?"<p>Your current premium reads as <b>"+money(d.annual)+"</b>. The lowest quote is <b>"+money(diff)+" a year less</b> ("+mo(diff)+" a month), before any coverage differences below.</p>"
+               :"<p>Your current premium reads as <b>"+money(d.annual)+"</b>, which is at or below the lowest quote I found. The coverage check below still matters.</p>";}
+  o.innerHTML="<div class='draft'><b>Draft, read automatically from your page.</b> I'll confirm every number against your declarations page before you switch anything.</div>"+head+t+
+    (flags.length?"<p class='flag' style='margin-top:10px'>Where the quote has less coverage than you have now:</p><ul>"+flags.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul><p>I can re-run the quote to match. Use <a href='#custCard'>Request changes</a> or call 561-777-0777.</p>"
+                 :"<p style='margin-top:10px'>No coverage gaps found in the items above.</p>")+
+    "<div class='callrow'><a class='btn gold' href='#bindCard'>Start with this quote</a><a class='btn ghost' href='tel:+15617770777'>Call 561-777-0777</a></div>";
+  o.classList.remove("hidden");o.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 $("codeForm").addEventListener("submit",function(e){e.preventDefault();lookup($("code").value)});
 
@@ -265,11 +337,11 @@ $("decForm").addEventListener("submit",async function(e){e.preventDefault();var 
   if(!FILES.length){show(m,"err","Please choose your declarations page first.");return}
   var tot=FILES.reduce(function(a,f){return a+f.size},0);if(tot>15*1024*1024&&!FILES.every(function(f){return /^image\//.test(f.type)})){show(m,"err","Those files are over 15 MB. Try a photo of the page instead.");return}
   var ct=$("dPhone").value.trim();if(ct.length<7){show(m,"err","Please add a phone number or email so I can send your results.");return}
-  b.disabled=true;b.textContent="Sending...";
+  b.disabled=true;b.textContent="Reading your page... about a minute";
   try{var files=[];for(var i=0;i<FILES.length&&i<4;i++)files.push(await shrink(FILES[i]));
   var j=await post("/api/renewal/action",{code:CODE,type:"checkup",contact:ct,files:files});
-  if(j.ok){show(m,"ok","Received. I'll review your policy and send your plain-English checkup, usually within one business day.");b.textContent="Sent"}else{show(m,"err",j.error||"Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Send for my free checkup"}}
-  catch(x){show(m,"err","Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Send for my free checkup"}});
+  if(j.ok){if(j.dec){show(m,"ok","Here is your comparison. I also got a copy and will confirm the numbers.");showDec(j.dec)}else{show(m,"ok","Received. I couldn't read every number automatically, so I'll review your page myself and send your comparison, usually within one business day.")}b.textContent="Sent"}else{show(m,"err",j.error||"Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Compare my policy"}}
+  catch(x){show(m,"err","Upload failed. You can also email it to carlos@floridianpolicypros.com.");b.disabled=false;b.textContent="Compare my policy"}});
 
 var qc=new URLSearchParams(location.search).get("c");if(qc){$("code").value=norm(qc);history.replaceState(null,"",location.pathname);lookup(qc)}
 })();
