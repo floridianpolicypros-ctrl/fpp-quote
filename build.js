@@ -112,6 +112,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     let p = url.pathname.replace(/\\/+$/,"") || "/";
+    if (url.hostname.endsWith(".workers.dev") && p.indexOf("/api/") !== 0) {
+      return Response.redirect("https://quote.floridianpolicypros.com" + url.pathname + url.search, 301);
+    }
     let agent = "carlos";
     if (p === "/s" || p.indexOf("/s/") === 0) { agent = "samantha"; p = p.slice(2) || "/"; }
     if (p === "/api/renewal/lookup") return rnLookup(request, env, ctx);
