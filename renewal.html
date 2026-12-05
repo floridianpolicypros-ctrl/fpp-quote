@@ -94,6 +94,15 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
 #decOut td,#decOut th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
 #decOut .flag{color:var(--err);font-weight:600}
 .draft{background:#FFF4D6;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
+.covnote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0 0}
+.refresh{font-size:14px;margin:8px 0 0;color:var(--ink)}
+#decOut .amber{color:#B26A00;font-weight:600}
+details.more{margin:6px 0}
+details.more summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}
+.priv{font-size:12px;color:#5B6B7C;margin:6px 0 0}
+.swipe{font-size:12px;color:#5B6B7C;margin:4px 0 0}
+@media(min-width:700px){.swipe{display:none}}
+.linkbtn{background:none;border:0;color:var(--navy);text-decoration:underline;font-weight:600;padding:8px 0;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
@@ -124,6 +133,8 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
     <div id="expired" class="expired hidden"></div>
     <div class="meta" id="rMeta"></div>
     <div class="grid" id="cards"></div>
+    <p class="covnote hidden" id="covNote"></p>
+    <p class="refresh hidden" id="refresh"></p>
 
     <div class="card cmp" id="cmp">
       <h2>Compare your renewal</h2>
@@ -138,10 +149,6 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
       <p class="hint">Compares price only; coverage may differ. Your declarations page tells us for sure.</p>
     </div>
 
-    <h2>Coverage side by side</h2>
-    <div class="tblwrap"><table id="tbl"></table></div>
-    <div class="flood hidden" id="flood"></div>
-
     <h2>What would you like to do?</h2>
     <div class="actions3">
       <div class="card act" id="bindCard">
@@ -151,7 +158,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
           <label for="bCarrier">Quote</label>
           <select id="bCarrier"></select>
           <label for="bPhone">Best phone number</label>
-          <input id="bPhone" type="tel" inputmode="tel" placeholder="561-555-0123" required>
+          <input id="bPhone" class="ph" type="tel" inputmode="tel" placeholder="561-555-0123" required>
           <label for="bTime">Best time to reach you</label>
           <select id="bTime"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Text me instead</option></select>
           <button class="full gold" type="submit">Request this quote</button>
@@ -162,6 +169,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
         <h3><span class="num">2</span>Request changes</h3>
         <p>Want a different deductible or more coverage? Tell me what to change and I'll re-run it.</p>
         <form id="custForm">
+          <details class="more" id="chgDetails"><summary>Choose what to change</summary>
           <div class="chk">
             <label><input type="checkbox" value="Lower hurricane deductible (2%)"> Lower hurricane deductible</label>
             <label><input type="checkbox" value="Add water backup"> Add water backup</label>
@@ -171,20 +179,29 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
             <label><input type="checkbox" value="Add flood quote"> Add flood quote</label>
             <label><input type="checkbox" value="Quote my auto too"> Quote my auto too</label>
           </div>
+          </details>
           <label for="cNotes">Anything else</label>
           <textarea id="cNotes" rows="2" maxlength="800" placeholder="Example: match my current $500,000 liability"></textarea>
           <label for="cPhone">Best phone number</label>
-          <input id="cPhone" type="tel" inputmode="tel" placeholder="561-555-0123" required>
+          <input id="cPhone" class="ph" type="tel" inputmode="tel" placeholder="561-555-0123" required>
           <label for="cTime">Best time to reach you</label>
           <select id="cTime"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Text me instead</option></select>
           <button class="full" type="submit">Send my changes</button>
           <div class="msg" id="custMsg"></div>
         </form>
       </div>
-      <div class="card act">
-        <h3><span class="num">3</span>Apples-to-apples comparison</h3>
+      <div class="card act" id="decCard">
+        <h3 id="checkupH"><span class="num">3</span>Apples-to-apples comparison</h3>
         <p>Upload a photo or PDF of your current declarations page. You'll see your policy next to these quotes, coverage by coverage, in about a minute.</p>
-        <a class="btn gold full" href="#checkupH">Upload my declarations page</a>
+        <form id="decForm">
+          <label class="drop" id="drop" for="decFile">Tap to choose your dec page (PDF or photo, up to 15 MB)</label>
+          <input id="decFile" type="file" accept="application/pdf,image/*" multiple class="hidden">
+          <label for="dPhone">Phone or email for your results</label>
+          <input id="dPhone" class="ph" placeholder="561-555-0123 or you@email.com" required>
+          <button class="full gold" type="submit">Compare my policy</button>
+          <div class="msg" id="decMsg"></div>
+        </form>
+        <p class="priv">Used only to compare your coverage. Never sold or shared.</p>
         <div class="callrow" style="margin-top:12px">
           <a class="btn" href="tel:+15617770777">Call 561-777-0777</a>
           <a class="btn ghost" id="smsBtn" href="sms:+15617770777">Text me</a>
@@ -192,20 +209,12 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:20px;border-to
       </div>
     </div>
 
-    <h2 id="checkupH">Apples-to-apples comparison</h2>
-    <div class="checkup">
-      <h3>Upload your current declarations page</h3>
-      <p>I'll read your page and line your current policy up against these quotes, coverage by coverage, so you can see where they match and where they don't. No cost, no obligation. A clear photo is fine.</p>
-      <form id="decForm">
-        <label class="drop" id="drop" for="decFile">Tap to choose your dec page (PDF or photo, up to 15 MB)</label>
-        <input id="decFile" type="file" accept="application/pdf,image/*" multiple class="hidden">
-        <label for="dPhone">Phone or email for your results</label>
-        <input id="dPhone" placeholder="561-555-0123 or you@email.com" required>
-        <button class="full gold" type="submit">Compare my policy</button>
-        <div class="msg" id="decMsg"></div>
-      </form>
-      <div id="decOut" class="hidden"></div>
-    </div>
+    <div id="decOut" class="hidden"></div>
+
+    <h2>Coverage side by side</h2>
+    <div class="tblwrap"><table id="tbl"></table></div>
+    <p class="swipe">Swipe the table sideways to see every quote.</p>
+    <div class="flood hidden" id="flood"></div>
 
     <p class="disc" id="disc"></p>
   </section>
@@ -238,6 +247,8 @@ async function lookup(code){
 var ROWS=[["Annual premium","annual",1],["Monthly (annual ÷ 12)","_mo",0],["Dwelling","dwelling",1],["Other structures","other",1],["Personal property","pp",1],["Loss of use","lou",1],["Liability","liability",1],["Hurricane deductible","hurr_ded",0],["All other perils deductible","aop_ded",1],["Ordinance or law","ordinance",0],["Water backup","water_backup",1]];
 
 var QS=[];
+var COVK=["dwelling","other","pp","lou","liability","hurr_ded","aop_ded","ordinance","water_backup"];
+function sameCov(a,b){return COVK.every(function(k){return String(a[k]||"")===String(b[k]||"")})}
 function render(j){
   var d=j.data,qs=(d.quotes||[]).slice().sort(function(a,b){return Number(a.annual)-Number(b.annual)});QS=qs;
   $("entry").classList.add("hidden");$("result").classList.remove("hidden");
@@ -250,9 +261,12 @@ function render(j){
     c+='<div class="q'+(i===0?" best":"")+'">'+(i===0?'<span class="tag g">Lowest price</span>':"")+(q.recommended?'<span class="tag">My pick</span>':"")+
     '<div class="carrier">'+esc(q.carrier)+'</div><div class="form">'+esc(q.form||"")+'</div>'+
     '<div class="price">'+money(q.annual)+' <small>/year</small></div><div class="mo">about '+mo(q.annual)+' a month</div>'+
-    (q.note?'<div class="note">'+esc(q.note)+'</div>':"")+'</div>';
+    (q.note?'<div class="note">'+esc(q.note)+'</div>':(i>0&&sameCov(q,qs[0])?'<div class="note">Same coverage as the lowest price, higher premium.</div>':""))+'</div>';
   });
   $("cards").innerHTML=c;
+  var b0=qs[0];if(b0){var parts=[];if(b0.dwelling)parts.push(money(b0.dwelling)+" dwelling");if(b0.pp)parts.push(money(b0.pp)+" personal property");if(b0.liability)parts.push(money(b0.liability)+" liability");if(b0.hurr_ded)parts.push(esc(b0.hurr_ded)+" hurricane deductible");parts.push(b0.water_backup?money(b0.water_backup)+" water backup":"no water backup");
+    var cn=$("covNote");cn.innerHTML="<b>What this price includes:</b> "+parts.join(", ")+". That may be less coverage than you have now. Upload your declarations page below to compare, or ask me to match your current coverage.";cn.classList.remove("hidden");}
+  if(d.valid_thru&&d.renewal&&d.valid_thru<d.renewal&&!j.expired){var rf=$("refresh");rf.innerHTML="Prices shown are good through <b>"+esc(dt(d.valid_thru))+"</b>. I'll refresh them free before your <b>"+esc(dt(d.renewal))+"</b> renewal.";rf.classList.remove("hidden");}
   var t="<thead><tr><th>Coverage</th>";qs.forEach(function(q,i){t+='<th class="'+(i===0?"hl":"")+'">'+esc(q.carrier)+"</th>"});t+="</tr></thead><tbody>";
   ROWS.forEach(function(r){t+="<tr><td>"+r[0]+"</td>";qs.forEach(function(q,i){var v=r[1]==="_mo"?mo(q.annual):(r[2]?money(q[r[1]]):esc(q[r[1]]||""));t+='<td class="'+(i===0?"hl":"")+'">'+(v||"None")+"</td>"});t+="</tr>"});
   $("tbl").innerHTML=t+"</tbody>";
@@ -303,21 +317,39 @@ function showDec(d){
     var mv=mine===null||mine===undefined?"<i>not found</i>":(typeof mine==="number"?money(mine):esc(mine));
     var ov=(r[1]==="water_backup"&&!ours)?"None":(typeof ours==="number"?money(ours):esc(ours||"None"));
     if(r[2]==="hi"&&n(mine)!==null){var on=n(ours)||0;if(on<n(mine)){f="flag";flags.push(r[0]+": quote is lower than what you have")}}
-    if(r[2]==="lo"&&n(mine)!==null&&n(ours)!==null&&n(ours)>n(mine)){f="flag";flags.push(r[0]+": quote is higher than yours")}
+    if(r[2]==="lo"&&n(mine)!==null&&n(ours)!==null&&n(ours)>n(mine)){f="amber";flags.push(r[0]+": quote is higher than yours")}
     if(r[2]==="txt"&&r[1]==="ordinance"){var mp=parseFloat(String(mine||"")),op=parseFloat(String(ours||""));if(!isNaN(mp)&&!isNaN(op)&&op<mp){f="flag";flags.push("Ordinance or law: quote is "+op+"%, yours is "+mp+"%")}}
-    if(r[2]==="ded"&&d.hurr_pct!==null&&d.hurr_pct!==undefined){var qp=parseFloat(String(ours||""));if(!isNaN(qp)&&qp>d.hurr_pct){f="flag";flags.push("Hurricane deductible: quote is "+qp+"%, yours is "+d.hurr_pct+"%")}}
+    if(r[2]==="ded"&&d.hurr_pct!==null&&d.hurr_pct!==undefined){var qp=parseFloat(String(ours||""));if(!isNaN(qp)&&qp>d.hurr_pct){f="amber";flags.push("Hurricane deductible: quote is "+qp+"%, yours is "+d.hurr_pct+"%")}}
     t+="<tr><td>"+r[0]+"</td><td>"+mv+"</td><td class='"+f+"'>"+ov+"</td></tr>"});
   t+="</table>";
   var head="";
   if(n(d.annual)!==null){var diff=Math.round((n(d.annual)-Number(q.annual))*100)/100;
-    head=diff>0?"<p>Your current premium reads as <b>"+money(d.annual)+"</b>. The lowest quote is <b>"+money(diff)+" a year less</b> ("+mo(diff)+" a month), before any coverage differences below.</p>"
+    head=diff>0?"<p>Your current premium reads as <b>"+money(d.annual)+"</b>. Price difference: <b>"+money(diff)+" a year</b> ("+mo(diff)+" a month), before coverage changes. The coverage differences are below.</p>"
                :"<p>Your current premium reads as <b>"+money(d.annual)+"</b>, which is at or below the lowest quote I found. The coverage check below still matters.</p>";}
   o.innerHTML="<div class='draft'><b>Draft, read automatically from your page.</b> I'll confirm every number against your declarations page before you switch anything.</div>"+head+t+
-    (flags.length?"<p class='flag' style='margin-top:10px'>Where the quote has less coverage than you have now:</p><ul>"+flags.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul><p>I can re-run the quote to match. Use <a href='#custCard'>Request changes</a> or call 561-777-0777.</p>"
+    (flags.length?"<p class='flag' style='margin-top:10px'>This price has lower coverage than your current policy in "+flags.length+(flags.length===1?" place":" places")+":</p><ul>"+flags.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul><p>Tap below and I'll re-run it to match your current coverage and get back to you with the matched price, usually the same day.</p><button type='button' class='btn gold full' id='matchBtn'>Price it to match my current coverage</button><button type='button' class='linkbtn' onclick=\"location.hash='bindCard'\">Or start with this quote as is</button>"
                  :"<p style='margin-top:10px'>No coverage gaps found in the items above.</p>")+
-    "<div class='callrow'><a class='btn gold' href='#bindCard'>Start with this quote</a><a class='btn ghost' href='tel:+15617770777'>Call 561-777-0777</a></div>";
-  o.classList.remove("hidden");o.scrollIntoView({behavior:"smooth",block:"start"});
+    (flags.length?"<div class='callrow'><a class='btn ghost' href='tel:+15617770777'>Call 561-777-0777</a></div>":"<div class='callrow'><a class='btn gold' href='#bindCard'>Start with this quote</a><a class='btn ghost' href='tel:+15617770777'>Call 561-777-0777</a></div>");
+  o.classList.remove("hidden");
+  var mb=$("matchBtn");if(mb)mb.addEventListener("click",function(){matchPrefill(d)});o.scrollIntoView({behavior:"smooth",block:"start"});
 }
+
+function matchPrefill(d){
+  var notes=[];
+  var map={"Lower hurricane deductible (2%)":d.hurr_pct!==null&&d.hurr_pct!==undefined,"Add water backup":n(d.water_backup)>0,"Raise liability":n(d.liability)!==null,"More personal property":n(d.pp)!==null};
+  Array.prototype.forEach.call(document.querySelectorAll("#custForm .chk input"),function(x){x.checked=!!map[x.value]});
+  if(n(d.dwelling)!==null)notes.push("dwelling "+money(d.dwelling));if(n(d.other)!==null)notes.push("other structures "+money(d.other));
+  if(n(d.pp)!==null)notes.push("personal property "+money(d.pp));if(n(d.lou)!==null)notes.push("loss of use "+money(d.lou));
+  if(n(d.liability)!==null)notes.push("liability "+money(d.liability));if(d.hurr_ded)notes.push("hurricane deductible "+d.hurr_ded);
+  if(n(d.aop_ded)!==null)notes.push("all other perils deductible "+money(d.aop_ded));if(d.ordinance)notes.push("ordinance or law "+d.ordinance);
+  if(n(d.water_backup))notes.push("water backup "+money(d.water_backup));
+  $("cNotes").value="Match my current policy: "+notes.join(", ")+".";
+  $("chgDetails").open=true;
+  var dp=$("dPhone").value.trim();if(dp.replace(/\D/g,"").length>=10&&dp.indexOf("@")<0&&!$("cPhone").value)$("cPhone").value=dp;
+  $("custCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+Array.prototype.forEach.call(document.querySelectorAll("input.ph"),function(el){el.addEventListener("change",function(){var v=el.value.trim();if(v.replace(/\D/g,"").length<10||v.indexOf("@")>-1)return;
+  Array.prototype.forEach.call(document.querySelectorAll("input.ph"),function(o){if(o!==el&&!o.value)o.value=v})})});
 
 $("codeForm").addEventListener("submit",function(e){e.preventDefault();lookup($("code").value)});
 
