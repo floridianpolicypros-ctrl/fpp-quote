@@ -6,7 +6,7 @@ function patchForm(s){
   var OK='if(_sb){_sb.textContent="Sent!";} if(!window.__fppDone){window.__fppDone=1; if(window.__fppConfirm){window.__fppConfirm();}} toast("Sent!");';
   var FAIL='if(window.__fppDone){return;} window.__sending=false; if(_sb){_sb.disabled=false;_sb.style.opacity="";_sb.innerHTML=_sbTxt;} ';
   ['toast("Sending your request…");','toast("Sending your request\\u2026");'].forEach(function(t){ if(s.indexOf(t)>=0 && s.indexOf("window.__sending")<0) s=s.replace(t,GUARD); });
-  ['toast("Sent! Carlos has your request — docs and all.");','toast("✅ Sent! Carlos has your request — docs and all.");','toast("\\u2705 Sent! Carlos has your request \\u2014 docs and all.");'].forEach(function(t){ if(s.indexOf(t)>=0 && s.indexOf("be in touch shortly")<0) s=s.replace(t,OK); });
+  ['toast("Sent! Carlos has your request — docs and all.");','toast("✅ Sent! Carlos has your request — docs and all.");','toast("\\u2705 Sent! Carlos has your request \\u2014 docs and all.");','toast("Sent! Carlos has your request \\u2014 docs and all.");'].forEach(function(t){ if(s.indexOf(t)>=0 && s.indexOf("be in touch shortly")<0) s=s.replace(t,OK); });
   if(s.indexOf(".catch(()=>{ window.location.href")>=0 && s.indexOf("_sb.innerHTML=_sbTxt")<0) s=s.replace(".catch(()=>{ window.location.href",".catch(()=>{ "+FAIL+"window.location.href");
   return s;
 }
