@@ -95,7 +95,22 @@ function patchUploadFix(s){
   s=s.split('Opening your email instead — attach files and hit send.').join("Couldn't reach our server - opening your email as a backup; just tap send and we'll follow up for your documents.");
   return s;
 }
-function load(f){ return patchUploadFix(patchUpload(patchVin(patchPapa(patchUX(patchForm(fs.readFileSync(f,'utf8').split('__LOGO__').join(logo))))))); }
+// Google Analytics 4 (approved by Carlos 2026-12-07). Same property as
+// www.floridianpolicypros.com so a visitor's path from site to quote is one
+// journey. Only the path is sent (no query string). A quote request that the
+// server accepts (/api/submit OK) is sent as generate_lead; calls and texts too.
+const GA_ID = "G-M68GK5JBBC";
+function patchGA(s){
+  if(s.indexOf('googletagmanager.com/gtag')>=0) return s;
+  var tag='<script async src="https://www.googletagmanager.com/gtag/js?id='+GA_ID+'"></script>\n'+
+  '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());'+
+  'gtag("config","'+GA_ID+'",{page_location:location.origin+location.pathname});'+
+  'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'tel:\'],a[href^=\'sms:\']");if(a)gtag("event","generate_lead",{method:a.href.indexOf("tel:")===0?"call":"text",link_url:location.pathname})},true);'+
+  '(function(){var f=window.fetch;window.fetch=function(u,o){var p=f.apply(this,arguments);if(typeof u==="string"&&/\\/api\\/submit/.test(u)){p.then(function(r){if(r&&r.ok)gtag("event","generate_lead",{method:"quote_form",form_page:location.pathname})})}return p}})();'+
+  '<\/script>';
+  return s.indexOf('</head>')>=0 ? s.replace('</head>', tag+'\n</head>') : tag+s;
+}
+function load(f){ return patchGA(patchUploadFix(patchUpload(patchVin(patchPapa(patchUX(patchForm(fs.readFileSync(f,'utf8').split('__LOGO__').join(logo)))))))); }
 const routes = {
   "/":"hub.html","/home":"index.html","/realtor":"realtor.html","/lender":"lender.html",
   "/property":"property.html","/investment":"investment.html",
@@ -107,7 +122,7 @@ const routes = {
 const PAGES = {};
 for (const [r,f] of Object.entries(routes)) PAGES[r] = Buffer.from(load(f),'utf8').toString('base64');
 // Renewal quote page: served as-is (no intake-form patches), logo injected
-PAGES["/renewal"] = Buffer.from(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo),'utf8').toString('base64');
+PAGES["/renewal"] = Buffer.from(patchGA(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo)),'utf8').toString('base64');
 
 const worker = `const PAGES = ${JSON.stringify(PAGES)};
 const SUMMARY_PROMPT = ${JSON.stringify(prompt)};
