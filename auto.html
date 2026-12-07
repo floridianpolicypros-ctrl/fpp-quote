@@ -79,7 +79,7 @@
 </header>
 
 <div class="wrap">
-  <div class="bookmark"><span>⭐</span><span><strong>Bookmark this page</strong> &mdash; press <span id="bmKey"><strong>Ctrl&#43;D</strong> on Windows &middot; <strong>&#8984;&#43;D</strong> on Mac</span>, then request a quote anytime.</span></div>
+  <div class="bookmark"><span>★</span><span><strong>Bookmark this page</strong> &mdash; press <span id="bmKey"><strong>Ctrl&#43;D</strong> on Windows &middot; <strong>&#8984;&#43;D</strong> on Mac</span>, then request a quote anytime.</span></div>
 
   <div class="layout">
     <form id="quoteForm" autocomplete="on" novalidate>
@@ -88,11 +88,11 @@
         <h2><span class="num">★</span> Fast start — snap it, we read it</h2>
         <p class="sub">Drag &amp; drop or click any tile. Upload your current documents and we'll read them and fill the form for you. All optional.</p>
         <div class="uploads">
-          <label class="drop"><div class="ico">📄</div><div class="t">Current auto dec page</div><div class="d">Coverages, VINs, drivers</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="autodec" capture="environment"></label>
-          <label class="drop"><div class="ico">🪪</div><div class="t">Driver's license</div><div class="d">Name, DOB, DL #</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="dl" capture="environment"></label>
-          <label class="drop"><div class="ico">🚗</div><div class="t">Vehicle registration</div><div class="d">Year, make, model, VIN</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="registration" capture="environment"></label>
-          <label class="drop"><div class="ico">🪙</div><div class="t">Insurance ID card</div><div class="d">Carrier, policy #</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="inscard" capture="environment"></label>
-        <label class="drop"><div class="ico">📎</div><div class="t">Other / misc document</div><div class="d">Anything else — we&rsquo;ll read it &amp; add it</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="misc"></label>
+          <label class="drop"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></div><div class="t">Current auto dec page</div><div class="d">Coverages, VINs, drivers</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="autodec" capture="environment"></label>
+          <label class="drop"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h4"/></svg></div><div class="t">Driver's license</div><div class="d">Name, DOB, DL #</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="dl" capture="environment"></label>
+          <label class="drop"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/></svg></div><div class="t">Vehicle registration</div><div class="d">Year, make, model, VIN</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="registration" capture="environment"></label>
+          <label class="drop"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h4"/></svg></div><div class="t">Insurance ID card</div><div class="d">Carrier, policy #</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="inscard" capture="environment"></label>
+        <label class="drop"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg></div><div class="t">Other / misc document</div><div class="d">Anything else — we&rsquo;ll read it &amp; add it</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="misc"></label>
         </div>
         <div class="note" id="aiNote"><strong>Smart auto-fill is ON.</strong> Upload a dec page, license, registration or ID card and we'll read it and fill the form — fields flash green as they fill.</div>
       </section>
@@ -121,7 +121,7 @@
           <div class="field d2-dep hidden"><label>Driver 2 name</label><input name="driver2Name"></div>
           <div class="field d2-dep hidden"><label>Driver 2 date of birth</label><input type="date" name="driver2Dob"></div>
           <div class="field d2-dep hidden"><label>Driver 2 relationship</label><input name="driver2Rel" placeholder="Spouse, son, daughter…"></div>
-          <label class="drop d2-dep hidden" style="grid-column:1/-1"><div class="ico">🪪</div><div class="t">Add a driver's license</div><div class="d">Drop or photo the extra driver's DL — we'll read it</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="dl" capture="environment"></label>
+          <label class="drop d2-dep hidden" style="grid-column:1/-1"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M14 10h4M14 14h4"/></svg></div><div class="t">Add a driver's license</div><div class="d">Drop or photo the extra driver's DL — we'll read it</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="dl" capture="environment"></label>
           <div class="field full d2-dep hidden"><label>More drivers <span class="opt">(name / DOB each)</span></label><textarea name="driversMore" placeholder="List any additional drivers"></textarea></div>
         </div>
       </section>
@@ -144,7 +144,7 @@
         </div>
         <div style="margin-top:12px"><label>More than one vehicle?</label><select name="hasMoreVeh" id="hasMoreVeh" style="max-width:220px"><option>No</option><option>Yes</option></select></div>
         <div class="moreveh-dep hidden">
-          <label class="drop" style="margin-top:12px"><div class="ico">🚗</div><div class="t">Drop another registration</div><div class="d">We'll read year / make / model / VIN</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="registration" capture="environment"></label>
+          <label class="drop" style="margin-top:12px"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/></svg></div><div class="t">Drop another registration</div><div class="d">We'll read year / make / model / VIN</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="registration" capture="environment"></label>
           <div class="vehcard">
             <h3>Vehicle 2</h3>
             <div class="grid">
@@ -169,7 +169,7 @@
           </div>
           <div class="field full" style="margin-top:12px"><label>Even more vehicles <span class="opt">(list each)</span></label><textarea name="vehiclesMore" placeholder="Year / make / model / VIN for any remaining vehicles"></textarea></div>
         </div>
-        <div class="note" style="margin-top:12px">📄 <strong>Uploaded your dec page?</strong> It lists every vehicle — we'll open a block for each one so you can add the use type and mileage.</div>
+        <div class="note" style="margin-top:12px"><strong>Uploaded your dec page?</strong> It lists every vehicle — we'll open a block for each one so you can add the use type and mileage.</div>
       </section>
 
       <section class="card">
@@ -198,7 +198,7 @@
           <div class="field"><label>Accidents / tickets last 5 yrs?</label><select name="hasIncidents" id="hasIncidents"><option>No</option><option>Yes</option></select></div>
           <div class="field inc-dep hidden"><label>How many?</label><select name="incidentCount"><option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
           <div class="field full inc-dep hidden"><label>Describe accidents / tickets</label><input name="incidents" placeholder="Type, date, at-fault?"></div>
-          <label class="drop inc-dep hidden"><div class="ico">📎</div><div class="t">Upload MVR / driving record</div><div class="d">Optional</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="claims"></label>
+          <label class="drop inc-dep hidden"><div class="ico"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></svg></div><div class="t">Upload MVR / driving record</div><div class="d">Optional</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="claims"></label>
           <div class="field full"><label>Anything else we should know?</label><textarea name="notes" placeholder="SR-22 needed, military/affinity discounts, homeowner (bundle), etc."></textarea></div>
         </div>
       </section>
@@ -253,7 +253,7 @@ $$('input[type=file][data-doc]').forEach(inp=>{
         const data=await res.json();
         const n=applyExtracted(data.fields||{});
         if(st) st.textContent=n>0?("✓ Filled "+n+" field"+(n>1?"s":"")):"✓ Attached";
-        if(n>0) toast("✨ Filled "+n+" field"+(n>1?"s":"")+" from your "+DOC_LABELS[key]);
+        if(n>0) toast("Filled "+n+" field"+(n>1?"s":"")+" from your "+DOC_LABELS[key]);
       }catch(err){ if(st) st.textContent="✓ Attached (couldn't auto-read)"; }
     } else if(st){ st.textContent="✓ Attached"; }
     buildSummary();
@@ -344,7 +344,7 @@ form.addEventListener("submit",e=>{
   const fields={}; for(const el of form.elements){ if(!el.name||el.type==="file") continue; fields[el.name]=el.type==="checkbox"?(el.checked?"Yes":"No"):el.value; }
   toast("Sending your request…");
   fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({formType:document.title.split("—")[0].trim()||location.pathname,subject:subj,fields,files})})
-    .then(r=>r.json()).then(d=>{ if(d&&d.ok){ toast("✅ Sent! Carlos has your request — docs and all."); } else { throw new Error((d&&d.error)||"send failed"); } })
+    .then(r=>r.json()).then(d=>{ if(d&&d.ok){ toast("Sent! Carlos has your request — docs and all."); } else { throw new Error((d&&d.error)||"send failed"); } })
     .catch(()=>{ window.location.href=`mailto:${CONFIG.agentEmail||CONFIG.recipient}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; toast("Opening your email instead — attach files and hit send."); });
 });
 syncConditionals();buildSummary();
