@@ -50,8 +50,8 @@ function patchUX(s){
   '(function(){\n'+
   ' [].slice.call(document.querySelectorAll("button")).forEach(function(b){var t=(b.textContent||"").trim();if(/copy summary/i.test(t)||t==="\uD83D\uDCCB Copy"||/^\uD83D\uDCCB Copy/.test(t)){b.remove();}});\n'+
   ' (function(){ var btn=[].slice.call(document.querySelectorAll("button")).filter(function(b){return /send/i.test(b.textContent)&&/request|quote/i.test(b.textContent);})[0]; if(!btn) return;\n'+
-  '  var wrap=document.createElement("label"); wrap.id="fppCreditAuth"; wrap.style.cssText="display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:12px 14px;background:#f7fafc;border:1px solid #dbe4ef;border-radius:10px;font-size:12.5px;color:#44536a;line-height:1.5;cursor:pointer;text-align:left";\n'+
-  '  wrap.innerHTML=\'<input type="checkbox" name="creditAuth" value="Yes" style="margin-top:3px;flex:none" required> <span><b>Credit &amp; consumer report authorization.</b> I authorize Floridian Policy Pros and its insurance carrier partners to obtain consumer reports about me, including credit-based insurance scores, claims/loss history and driving records, for insurance quoting and underwriting purposes as permitted by law. This inquiry will not affect my credit score.</span>\';\n'+
+  '  var wrap=document.createElement("label"); wrap.id="fppCreditAuth"; wrap.style.cssText="display:flex;gap:10px;align-items:flex-start;box-sizing:border-box;width:100%;max-width:100%;grid-column:1/-1;margin:14px 0;padding:12px 14px;background:#f7fafc;border:1px solid #dbe4ef;border-radius:10px;font-size:12.5px;color:#44536a;line-height:1.5;cursor:pointer;text-align:left";\n'+
+  '  wrap.innerHTML=\'<input type="checkbox" name="creditAuth" value="Yes" style="width:22px;height:22px;min-width:22px;max-width:22px;flex:0 0 22px;margin:1px 0 0;padding:0" required><span style="flex:1 1 auto;min-width:0;overflow-wrap:break-word"><b>Credit &amp; consumer report authorization.</b> I authorize Floridian Policy Pros and its insurance carrier partners to obtain consumer reports about me, including credit-based insurance scores, claims/loss history and driving records, for insurance quoting and underwriting purposes as permitted by law. This inquiry will not affect my credit score.</span>\';\n'+
   '  btn.parentNode.insertBefore(wrap,btn);\n'+
   '  document.addEventListener("submit",function(e){var cb=document.querySelector("#fppCreditAuth input");if(cb&&!cb.checked){e.preventDefault();e.stopImmediatePropagation();if(typeof toast==="function")toast("Please check the authorization box to continue");wrap.style.borderColor="#d94343";cb.focus();}},true);\n'+
   ' })();\n'+
@@ -95,6 +95,31 @@ function patchUploadFix(s){
   s=s.split('Opening your email instead — attach files and hit send.').join("Couldn't reach our server - opening your email as a backup; just tap send and we'll follow up for your documents.");
   return s;
 }
+
+// Lead source (src= URL parameter) + mobile checkbox layout. Approved by Carlos 2026-12-08.
+// src is read on load, kept for 90 days in this browser, carried on every internal
+// link, and added to each /api/submit request as leadSource ("website" if none).
+const CHECKBOX_CSS = '<style id="fppCheckFix">'+
+  'input[type=checkbox]:not(.chips input){-webkit-appearance:checkbox;appearance:auto;width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;flex:0 0 22px!important;padding:0!important;margin:1px 0 0!important;box-shadow:none!important;accent-color:#274b73;cursor:pointer}'+
+  'label:has(>input[type=checkbox]:not(.chips input)){display:flex!important;gap:10px;max-width:100%;box-sizing:border-box;cursor:pointer}'+
+  'label:has(>input[type=checkbox])>span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}'+
+  '@media(max-width:600px){header .inner{flex-wrap:wrap}header .inner>div{min-width:0}.headright{display:flex;flex-wrap:wrap;gap:8px;width:100%}}'+
+  '</style>';
+const SRC_JS = '<script>(function(){var K="fpp_src",src="";'+
+  'try{var q=new URLSearchParams(location.search).get("src");q=(q||"").trim().replace(/[^A-Za-z0-9_.\\- ]/g,"").slice(0,80);'+
+  'if(q){src=q;try{localStorage.setItem(K,JSON.stringify({v:q,t:Date.now()}))}catch(e){}try{sessionStorage.setItem(K,q)}catch(e){}}'+
+  'else{try{src=sessionStorage.getItem(K)||""}catch(e){}if(!src){try{var o=JSON.parse(localStorage.getItem(K)||"null");if(o&&o.v&&Date.now()-o.t<7776e6)src=o.v}catch(e){}}}}catch(e){}'+
+  'window.__fppSrc=src||"website";'+
+  'if(src){var fix=function(){[].forEach.call(document.querySelectorAll(\'a[href^="/"]\'),function(a){var h=a.getAttribute("href");if(h.indexOf("/api/")===0||/[?&]src=/.test(h))return;var i=h.indexOf("#"),hash=i>=0?h.slice(i):"",b=i>=0?h.slice(0,i):h;a.setAttribute("href",b+(b.indexOf("?")>=0?"&":"?")+"src="+encodeURIComponent(src)+hash)})};'+
+  'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();}'+
+  'var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==="string"&&u.indexOf("/api/submit")>=0&&o&&typeof o.body==="string"){var b=JSON.parse(o.body);b.leadSource=window.__fppSrc;o.body=JSON.stringify(b)}}catch(e){}return f.apply(this,arguments)};'+
+  '})();<\/script>';
+function patchSrc(s){
+  if(s.indexOf('window.__fppSrc=')>=0) return s;
+  s=s.split('&body=${encodeURIComponent(body)}').join('&body=${encodeURIComponent("Lead source: "+(window.__fppSrc||"website")+"\\n\\n"+body)}');
+  var tag=CHECKBOX_CSS+'\n'+SRC_JS;
+  return s.indexOf('</head>')>=0 ? s.replace('</head>', tag+'\n</head>') : tag+s;
+}
 // Google Analytics 4 (approved by Carlos 2026-12-07). Same property as
 // www.floridianpolicypros.com so a visitor's path from site to quote is one
 // journey. Only the path is sent (no query string). A quote request that the
@@ -106,11 +131,11 @@ function patchGA(s){
   '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());'+
   'gtag("config","'+GA_ID+'",{page_location:location.origin+location.pathname});'+
   'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\'tel:\'],a[href^=\'sms:\']");if(a)gtag("event","generate_lead",{method:a.href.indexOf("tel:")===0?"call":"text",link_url:location.pathname})},true);'+
-  '(function(){var f=window.fetch;window.fetch=function(u,o){var p=f.apply(this,arguments);if(typeof u==="string"&&/\\/api\\/submit/.test(u)){p.then(function(r){if(r&&r.ok)gtag("event","generate_lead",{method:"quote_form",form_page:location.pathname})})}return p}})();'+
+  '(function(){var f=window.fetch;window.fetch=function(u,o){var p=f.apply(this,arguments);if(typeof u==="string"&&/\\/api\\/submit/.test(u)){p.then(function(r){if(r&&r.ok)gtag("event","generate_lead",{method:"quote_form",form_page:location.pathname,lead_source:window.__fppSrc||"website"})})}return p}})();'+
   '<\/script>';
   return s.indexOf('</head>')>=0 ? s.replace('</head>', tag+'\n</head>') : tag+s;
 }
-function load(f){ return patchGA(patchUploadFix(patchUpload(patchVin(patchPapa(patchUX(patchForm(fs.readFileSync(f,'utf8').split('__LOGO__').join(logo)))))))); }
+function load(f){ return patchGA(patchSrc(patchUploadFix(patchUpload(patchVin(patchPapa(patchUX(patchForm(fs.readFileSync(f,'utf8').split('__LOGO__').join(logo))))))))); }
 const routes = {
   "/":"hub.html","/home":"index.html","/realtor":"realtor.html","/lender":"lender.html",
   "/property":"property.html","/investment":"investment.html",
@@ -122,7 +147,7 @@ const routes = {
 const PAGES = {};
 for (const [r,f] of Object.entries(routes)) PAGES[r] = Buffer.from(load(f),'utf8').toString('base64');
 // Renewal quote page: served as-is (no intake-form patches), logo injected
-PAGES["/renewal"] = Buffer.from(patchGA(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo)),'utf8').toString('base64');
+PAGES["/renewal"] = Buffer.from(patchGA(patchSrc(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo))),'utf8').toString('base64');
 
 const worker = `const PAGES = ${JSON.stringify(PAGES)};
 const SUMMARY_PROMPT = ${JSON.stringify(prompt)};
@@ -138,6 +163,17 @@ export default {
     }
     let agent = "carlos";
     if (p === "/s" || p.indexOf("/s/") === 0) { agent = "samantha"; p = p.slice(2) || "/"; }
+    if (p === "/" && url.searchParams.get("type")) {
+      const T = { home:"/home", ho3:"/home", homeowner:"/home", homeowners:"/home", condo:"/condo", ho6:"/condo",
+        renters:"/renters", ho4:"/renters", investment:"/investment", dp3:"/investment", rental:"/investment",
+        property:"/property", auto:"/auto", flood:"/flood", umbrella:"/umbrella", rec:"/rec", commercial:"/commercial", builders:"/builders" };
+      const dest = T[String(url.searchParams.get("type")).toLowerCase().trim()];
+      if (dest) {
+        const q = new URLSearchParams(url.search); q.delete("type");
+        const qs = q.toString();
+        return new Response(null, { status: 302, headers: { "location": (agent === "samantha" ? "/s" : "") + dest + (qs ? "?" + qs : ""), "cache-control": "no-store" } });
+      }
+    }
     if (p === "/api/renewal/lookup") return rnLookup(request, env, ctx);
     if (p === "/api/renewal/action") return rnAction(request, env, ctx);
     if (p === "/api/submit") return handleSubmit(request, env, ctx);
@@ -233,16 +269,17 @@ async function processCritical(payload, env) {
     const client = (fields.firstName||"")+" "+(fields.lastName||fields.bizName||"");
     const addr = fields.propAddress || fields.currentAddress || "";
     const who = (client.trim()||"Unknown client");
+    const leadSource = leadSrc(payload);
 
     // 1) Phone ping first (guaranteed)
     try {
       await fetch("https://ntfy.sh/fpp-quotes-ovsjc7k2m9", { method:"POST", signal: AbortSignal.timeout(3000),
         headers: { "Title": "New quote request", "Priority": "high", "Tags": "moneybag" },
-        body: (agent === "samantha" ? "[Samantha] " : "") + who + (addr ? " — " + addr : "") + " (" + formType.replace(/ intake form.*/i,"") + ")" });
+        body: (agent === "samantha" ? "[Samantha] " : "") + who + (addr ? " — " + addr : "") + " (" + formType.replace(/ intake form.*/i,"") + ")" + " · Lead source: " + leadSource });
     } catch(e){}
 
     // 2) Guaranteed email: raw intake + every uploaded document
-    const rawText = "NEW QUOTE REQUEST — "+formType+"\\n\\n"+
+    const rawText = "NEW QUOTE REQUEST — "+formType+"\\n"+"Lead source: "+leadSource+"\\n\\n"+
       Object.entries(fields).filter(([k,v])=>v).map(([k,v])=>k+": "+v).join("\\n")+
       "\\n\\nATTACHED DOCUMENTS: "+(files.map(f=>f.name).join(", ")||"none")+
       "\\n\\n(The AI Quote Summary follows in a separate email once processing completes.)";
@@ -266,7 +303,7 @@ async function processCritical(payload, env) {
       });
       eout = await er.json();
     } catch(e){}
-    try { await fetch("https://api.resend.com/emails",{ method:"POST", headers:{"content-type":"application/json","authorization":"Bearer "+env.RESEND_API_KEY}, body: JSON.stringify({ from: FROM, to: ["fppquotes.9uzusn@zapiermail.com"], subject: subject, text: "New quote intake received. Full details in your email." }) }); } catch(e){}
+    try { await fetch("https://api.resend.com/emails",{ method:"POST", headers:{"content-type":"application/json","authorization":"Bearer "+env.RESEND_API_KEY}, body: JSON.stringify({ from: FROM, to: ["fppquotes.9uzusn@zapiermail.com"], subject: subject, text: "New quote intake received. Lead source: "+leadSource+". Full details in your email." }) }); } catch(e){}
     if (!eout.id) {
       try { await fetch("https://ntfy.sh/fpp-quotes-ovsjc7k2m9",{method:"POST",signal:AbortSignal.timeout(3000),
         headers:{"Title":"Quote request — EMAIL FAILED","Priority":"urgent","Tags":"warning"},
@@ -324,7 +361,7 @@ async function processAI(payload, env) {
           content.push({type:"image",source:{type:"base64",media_type:f.type,data:f.dataBase64}});
       }
       content.push({type:"text",text:
-        "FORM TYPE: "+formType+"\\n\\nFORM DATA (submitted by client):\\n"+
+        "FORM TYPE: "+formType+"\\nLEAD SOURCE: "+leadSrc(payload)+"\\n\\nFORM DATA (submitted by client):\\n"+
         Object.entries(fields).filter(([k,v])=>v).map(([k,v])=>k+": "+v).join("\\n")+
         "\\n\\nATTACHED DOCUMENTS: "+(files.map(f=>f.name).join(", ")||"none")+
         "\\n\\nProduce the full Quote Summary now."});
@@ -354,7 +391,7 @@ async function processAI(payload, env) {
           headers:{"content-type":"application/json","authorization":"Bearer "+env.RESEND_API_KEY},
           body: JSON.stringify({ from: FROM, to: [TO], cc: CC,
             subject: "AI Quote Summary — "+who+(addr?" — "+addr:""),
-            text: summary,
+            text: "Lead source: "+leadSrc(payload)+"\\n\\n"+summary,
             attachments: [{ filename: docName.replace(/[\\\\/:*?"<>|]/g,"-"),
                             content: btoa(unescape(encodeURIComponent(wordDoc(summary, client.trim(), addr, formType)))) }] })
         });
@@ -393,6 +430,7 @@ function wordDoc(text, client, addr, formType){
     "<p><i>Submitted via "+esc(formType)+" intake form · "+new Date().toLocaleString("en-US",{timeZone:"America/New_York"})+"</i></p>"+
     body+"</body></html>";
 }
+function leadSrc(payload){ const v = String((payload && payload.leadSource) || "").replace(/[^A-Za-z0-9_.\\- ]/g,"").trim().slice(0,80); return v || "website"; }
 function j(o,s=200){ return new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json"}}); }
 `;
 fs.mkdirSync('dist',{recursive:true});
