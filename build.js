@@ -147,6 +147,7 @@ const routes = {
 const PAGES = {};
 for (const [r,f] of Object.entries(routes)) PAGES[r] = Buffer.from(load(f),'utf8').toString('base64');
 // Renewal quote page: served as-is (no intake-form patches), logo injected
+PAGES["/start"] = Buffer.from(patchGA(patchSrc(fs.readFileSync('start.html','utf8').split('__LOGO__').join(logo))),'utf8').toString('base64');
 PAGES["/renewal"] = Buffer.from(patchGA(patchSrc(fs.readFileSync('renewal.html','utf8').split('__LOGO__').join(logo))),'utf8').toString('base64');
 
 const worker = `const PAGES = ${JSON.stringify(PAGES)};
@@ -167,7 +168,9 @@ export default {
       const T = { home:"/home", ho3:"/home", homeowner:"/home", homeowners:"/home", condo:"/condo", ho6:"/condo",
         renters:"/renters", ho4:"/renters", investment:"/investment", dp3:"/investment", rental:"/investment",
         property:"/property", auto:"/auto", flood:"/flood", umbrella:"/umbrella", rec:"/rec", commercial:"/commercial", builders:"/builders" };
-      const dest = T[String(url.searchParams.get("type")).toLowerCase().trim()];
+      let dest = T[String(url.searchParams.get("type")).toLowerCase().trim()];
+      // Postcard QR scans for home go to the 2-step quick start (Carlos 2026-12-09)
+      if (dest === "/home" && /mailer|postcard/i.test(url.searchParams.get("src")||"")) dest = "/start";
       if (dest) {
         const q = new URLSearchParams(url.search); q.delete("type");
         const qs = q.toString();
@@ -256,7 +259,7 @@ async function handleSubmit(request, env, ctx) {
       headers:{"Title":"Quote processing FAILED","Priority":"urgent","Tags":"warning"},
       body:"processCritical error: "+String(e).slice(0,180)}); } catch(_){}
   }
-  await processAI(payload, env);
+  if (!payload.quick) await processAI(payload, env);
   return j({ok:true, queued:true});
 }
 

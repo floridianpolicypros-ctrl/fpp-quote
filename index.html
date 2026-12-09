@@ -912,5 +912,14 @@ function s(){var out=[];boxes.forEach(function(b){var subs=SUB[b.value]||[];subs
  else out.push(b.value);});h.value=out.join("; ");}
 boxes.forEach(function(b){b.addEventListener("change",s)});[].forEach.call(document.querySelectorAll("#xsBox [data-xs]"),function(el){el.addEventListener("change",s);el.addEventListener("input",s)});s();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
+<script>/* Prefill from postcard quick start (Carlos 2026-12-09) */
+(function(){function init(){var p;try{p=JSON.parse(sessionStorage.getItem("fpp_prefill")||"null")}catch(e){}if(!p)return;
+var form=document.querySelector("form")||document;function set(n,v){var el=document.querySelector('[name="'+n+'"]');if(el&&v&&!el.value){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))}}
+["firstName","lastName","phone","email","propAddress","propCity","propZip"].forEach(function(k){set(k,p[k])});
+var M={"Boat/RV/Golf cart":"Toys"};(p.crossSell||"").split("; ").filter(Boolean).forEach(function(v){var b=document.querySelector('input.xs[value="'+(M[v]||v)+'"]');if(b&&!b.checked){b.checked=true;b.dispatchEvent(new Event("change",{bubbles:true}))}});
+var rs=document.getElementById("referralSel");if(rs&&p.referral){rs.value=p.referral;rs.dispatchEvent(new Event("change",{bubbles:true}))}set("postcardCode",p.postcardCode);var ok=document.getElementById("consent");if(ok&&p.consent==="Yes")ok.checked=true;var ca=document.querySelector('[name="creditAuth"]');if(ca&&p.creditAuth==="Yes")ca.checked=true;
+var n=document.querySelector('[name="notes"]');if(n&&!n.value)n.value="Follow-up to my quick start request.";
+var bar=document.createElement("div");bar.style.cssText="background:#eaf7ef;border:1px solid #b7e1c6;color:#1a7f43;border-radius:10px;padding:10px 13px;margin:0 0 12px;font-size:14px";bar.textContent="Your agent already has your contact info. Everything below is optional and just speeds up your quote. Start with the photo upload if that is easiest.";var w=document.querySelector(".wrap")||document.body;w.insertBefore(bar,w.firstChild);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,300)});else setTimeout(init,300);})();</script>
 </body>
 </html>
