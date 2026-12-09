@@ -117,6 +117,8 @@
           <div class="field cur-dep hidden"><label>Current premium <span class="opt">(if known)</span></label><input name="currentPremium" placeholder="$ / year"></div>
           <div class="field cur-dep hidden"><label>Expiration date</label><input type="date" name="currentExp"></div>
           <div class="field full"><label>Anything else?</label><textarea name="notes" placeholder="Mortgagee for the binder, elevation details, etc."></textarea></div>
+          <div class="field full"><label>How did you hear about us? <span class="opt">(optional)</span></label><select name="referral" id="referralSel"><option value="">Select…</option><option>Postcard in the mail</option><option>Realtor referral</option><option>Lender referral</option><option>Friend/family</option><option>Google</option><option>Social media</option><option>Returning client</option><option>Other</option></select></div>
+          <div class="field full hidden" id="postcardRow"><label>Postcard code <span class="opt">(printed on the card, for example BW1226)</span></label><input name="postcardCode" id="postcardCode" maxlength="20" autocapitalize="characters" placeholder="Code from your postcard"></div>
         </div>
       </section>
 
@@ -150,7 +152,7 @@ function textSummary(){const L=[];const line=(k,v)=>{if(v)L.push(`${k}: ${v}`);}
 L.push("FLOOD QUOTE REQUEST");L.push("Submitted: "+new Date().toLocaleString());
 S("PROPERTY");line("Address",val("propAddress"));line("Occupancy",val("occupancy"));line("Building type",val("buildingType"));line("Year built",val("yearBuilt"));line("Sqft",val("sqft"));line("Floors",val("floors"));line("Foundation",val("foundation"));line("Flood zone",val("floodZone"));line("Elevation cert",val("hasEC"));line("Lowest floor height",val("floorHeight"));line("Prior flood losses",val("hasPriorFlood"));line("Prior detail",val("priorFlood"));
 S("COVERAGE");line("Building",val("buildingCov"));line("Contents",val("contentsCov"));line("Deductible",val("deductible"));line("Lender required",val("lenderReq"));line("Effective date",val("effectiveDate"));
-S("APPLICANT & CURRENT");line("Name",[val("firstName"),val("lastName")].join(" ").trim());line("Email",val("email"));line("Phone",val("phone"));line("Currently insured",val("curIns"));line("Carrier",val("currentCarrier"));line("Premium",val("currentPremium"));line("Expiration",val("currentExp"));line("Notes",val("notes"));
+S("APPLICANT & CURRENT");line("Name",[val("firstName"),val("lastName")].join(" ").trim());line("Email",val("email"));line("Phone",val("phone"));line("Currently insured",val("curIns"));line("Carrier",val("currentCarrier"));line("Premium",val("currentPremium"));line("Expiration",val("currentExp"));line("Notes",val("notes"));line("Referral source",val("referral"));line("Postcard code",val("postcardCode"));
 const ups=Object.keys(uploaded);L.push("");L.push("=== FILES ===");L.push(ups.length?ups.map(k=>"• "+DOC_LABELS[k]+": "+uploaded[k].name).join("\n")+"\n(Please attach these to this email.)":"None uploaded.");return L.join("\n");}
 form.addEventListener("change",()=>{syncConditionals();buildSummary();});
 form.addEventListener("input",buildSummary);
@@ -162,5 +164,21 @@ form.addEventListener("submit",e=>{e.preventDefault();if(!val("propAddress")||!v
     .catch(()=>{ window.location.href=`mailto:${CONFIG.agentEmail||CONFIG.recipient}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; toast("Opening your email instead — attach files and hit send."); });});
 syncConditionals();buildSummary();
 </script>
+<script>/* Postcard tracking (Carlos 2026-12-09): a mailer QR src fills the postcard code;
+a typed code becomes the lead source when there is no src. */
+(function(){
+  var MAP={"bocawinds-mailer":"BW1226","bocawinds-flood":"BW1226","boynton-mailer":"MC1226","manatee-cove-flood":"MC1226"};
+  function init(){
+    var sel=document.getElementById("referralSel"),row=document.getElementById("postcardRow"),code=document.getElementById("postcardCode");
+    if(!sel||!row||!code)return;
+    function sync(){var on=sel.value==="Postcard in the mail";row.classList.toggle("hidden",!on);if(!on)row.style.display="none";else row.style.display="";}
+    var src=(window.__fppSrc||"website").toLowerCase();
+    if(MAP[src]||/mailer|postcard/.test(src)){sel.value="Postcard in the mail";code.value=MAP[src]||src.toUpperCase();}
+    sel.addEventListener("change",sync);sync();
+    code.addEventListener("input",function(){var c=code.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+      if(src==="website"||/^postcard-/.test(window.__fppSrc||"")){window.__fppSrc=c?"postcard-"+c:"website";}});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();</script>
 </body>
 </html>

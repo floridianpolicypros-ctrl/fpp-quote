@@ -499,7 +499,11 @@
       </div>
       <div class="field full" style="margin-top:12px">
         <label>How did you hear about us? <span class="opt">(optional)</span></label>
-        <select name="referral"><option value="">Select…</option><option>Realtor referral</option><option>Lender referral</option><option>Friend/family</option><option>Google</option><option>Social media</option><option>Returning client</option><option>Other</option></select>
+        <select name="referral" id="referralSel"><option value="">Select…</option><option>Postcard in the mail</option><option>Realtor referral</option><option>Lender referral</option><option>Friend/family</option><option>Google</option><option>Social media</option><option>Returning client</option><option>Other</option></select>
+      </div>
+      <div class="field full hidden" id="postcardRow" style="margin-top:12px">
+        <label>Postcard code <span class="opt">(printed on the card, for example BW1226)</span></label>
+        <input name="postcardCode" id="postcardCode" maxlength="20" autocapitalize="characters" placeholder="Code from your postcard">
       </div>
       <label style="display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-top:16px">
         <input type="checkbox" id="consent" style="width:auto;margin-top:2px" required>
@@ -729,7 +733,7 @@ function textSummary(){
 
   S("NOTES");
   line("Insurance budget (target)",val("insBudget")&&money(val("insBudget"))); line("Annual property taxes",val("annualTaxes")&&money(val("annualTaxes")));
-  line("Notes",val("notes")); line("Referral source",val("referral"));
+  line("Notes",val("notes")); line("Referral source",val("referral"));line("Postcard code",val("postcardCode"));
 
   const ups = Object.keys(uploaded).filter(k=>uploaded[k]);
   L.push(""); L.push("=== DOCUMENTS CLIENT UPLOADED ===");
@@ -864,5 +868,21 @@ if(CONFIG.bookingUrl){ $("#bookingRow").classList.remove("hidden"); $("#btnBook"
 if(CONFIG.aiEndpoint) $("#aiNote").innerHTML="<strong>Smart auto-fill is ON.</strong> Upload a photo or PDF above and we'll read it and fill the form for you — fields turn green as they fill.";
 syncConditionals(); buildSummary(); initPlaces();
 </script>
+<script>/* Postcard tracking (Carlos 2026-12-09): a mailer QR src fills the postcard code;
+a typed code becomes the lead source when there is no src. */
+(function(){
+  var MAP={"bocawinds-mailer":"BW1226","bocawinds-flood":"BW1226","boynton-mailer":"MC1226","manatee-cove-flood":"MC1226"};
+  function init(){
+    var sel=document.getElementById("referralSel"),row=document.getElementById("postcardRow"),code=document.getElementById("postcardCode");
+    if(!sel||!row||!code)return;
+    function sync(){var on=sel.value==="Postcard in the mail";row.classList.toggle("hidden",!on);if(!on)row.style.display="none";else row.style.display="";}
+    var src=(window.__fppSrc||"website").toLowerCase();
+    if(MAP[src]||/mailer|postcard/.test(src)){sel.value="Postcard in the mail";code.value=MAP[src]||src.toUpperCase();}
+    sel.addEventListener("change",sync);sync();
+    code.addEventListener("input",function(){var c=code.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+      if(src==="website"||/^postcard-/.test(window.__fppSrc||"")){window.__fppSrc=c?"postcard-"+c:"website";}});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();</script>
 </body>
 </html>
