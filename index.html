@@ -497,6 +497,20 @@
         <label>Notes for your agent <span class="opt">(optional)</span></label>
         <textarea name="notes" placeholder="Questions, special situations, best times to reach you…"></textarea>
       </div>
+      <div class="field full" style="margin-top:12px" id="xsBox">
+        <label>Want us to check these too? <span class="opt">Same quote call, no extra forms. Optional.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" class="xs" style="width:auto;margin-top:2px" value="Auto"><span>Auto: bundling with your home often lowers both</span></label>
+        <div class="hidden xsSub" id="xsAuto" style="margin:2px 0 8px 32px"><label>Vehicles <span class="opt">(optional)</span></label><select data-xs><option>Select…</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+        <div class="hidden xsSub" id="xsAutoRen" style="margin:2px 0 8px 32px"><label>Auto policy renews <span class="opt">(optional)</span></label><select data-xs><option>Select…</option><option>Within 30 days</option><option>1-3 months</option><option>3+ months</option><option>Not sure</option></select></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" class="xs" style="width:auto;margin-top:2px" value="Umbrella"><span>Umbrella: extra liability above home and auto, popular with pool and dog owners</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" class="xs" style="width:auto;margin-top:2px" value="Flood"><span>Flood: not covered by standard home policies</span></label>
+        <div class="hidden xsSub" id="xsFlood" style="margin:2px 0 8px 32px"><label>Have flood insurance now? <span class="opt">(optional)</span></label><select data-xs><option>Select…</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" class="xs" style="width:auto;margin-top:2px" value="Business"><span>A business I own: liability, commercial auto, workers' comp</span></label>
+        <div class="hidden xsSub" id="xsBiz" style="margin:2px 0 8px 32px"><label>Type of business <span class="opt">(optional)</span></label><input data-xs placeholder="e.g. landscaping, salon, contractor"></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" class="xs" style="width:auto;margin-top:2px" value="Toys"><span>Boat, RV, motorcycle or golf cart</span></label>
+        <div class="hidden xsSub" id="xsToys" style="margin:2px 0 8px 32px"><label>Which? <span class="opt">(optional)</span></label><select data-xs><option>Select…</option><option>Boat</option><option>RV</option><option>Motorcycle</option><option>Golf cart</option><option>More than one</option></select></div>
+        <input type="hidden" name="crossSell" id="crossSell">
+      </div>
       <div class="field full" style="margin-top:12px">
         <label>How did you hear about us? <span class="opt">(optional)</span></label>
         <select name="referral" id="referralSel"><option value="">Select…</option><option>Postcard in the mail</option><option>Realtor referral</option><option>Lender referral</option><option>Friend/family</option><option>Google</option><option>Social media</option><option>Returning client</option><option>Other</option></select>
@@ -733,7 +747,7 @@ function textSummary(){
 
   S("NOTES");
   line("Insurance budget (target)",val("insBudget")&&money(val("insBudget"))); line("Annual property taxes",val("annualTaxes")&&money(val("annualTaxes")));
-  line("Notes",val("notes")); line("Referral source",val("referral"));line("Postcard code",val("postcardCode"));
+  line("Notes",val("notes")); line("Also quote",val("crossSell"));line("Referral source",val("referral"));line("Postcard code",val("postcardCode"));
 
   const ups = Object.keys(uploaded).filter(k=>uploaded[k]);
   L.push(""); L.push("=== DOCUMENTS CLIENT UPLOADED ===");
@@ -884,5 +898,19 @@ a typed code becomes the lead source when there is no src. */
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();</script>
+<script>/* Cross-sell checkboxes (Carlos 2026-12-09) */
+(function(){function init(){var h=document.getElementById("crossSell");if(!h)return;
+var SUB={"Auto":["xsAuto","xsAutoRen"],"Flood":["xsFlood"],"Business":["xsBiz"],"Toys":["xsToys"]};
+var boxes=[].slice.call(document.querySelectorAll("input.xs"));
+function v(id){var el=document.querySelector("#"+id+" [data-xs]");var x=el?el.value.trim():"";return (x&&x!=="Select…")?x:"";}
+function s(){var out=[];boxes.forEach(function(b){var subs=SUB[b.value]||[];subs.forEach(function(id){document.getElementById(id).classList.toggle("hidden",!b.checked)});
+ if(!b.checked)return;var d=[];
+ if(b.value==="Auto"){if(v("xsAuto"))d.push(v("xsAuto")+" veh");if(v("xsAutoRen"))d.push("renews "+v("xsAutoRen"));out.push("Auto"+(d.length?" ("+d.join(", ")+")":""));}
+ else if(b.value==="Flood"){out.push("Flood"+(v("xsFlood")?" (has flood now: "+v("xsFlood")+")":""));}
+ else if(b.value==="Business"){out.push("Business"+(v("xsBiz")?" ("+v("xsBiz")+")":""));}
+ else if(b.value==="Toys"){out.push(v("xsToys")||"Boat/RV/Motorcycle/Golf cart");}
+ else out.push(b.value);});h.value=out.join("; ");}
+boxes.forEach(function(b){b.addEventListener("change",s)});[].forEach.call(document.querySelectorAll("#xsBox [data-xs]"),function(el){el.addEventListener("change",s);el.addEventListener("input",s)});s();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 </body>
 </html>

@@ -275,11 +275,11 @@ async function processCritical(payload, env) {
     try {
       await fetch("https://ntfy.sh/fpp-quotes-ovsjc7k2m9", { method:"POST", signal: AbortSignal.timeout(3000),
         headers: { "Title": "New quote request", "Priority": "high", "Tags": "moneybag" },
-        body: (agent === "samantha" ? "[Samantha] " : "") + who + (addr ? " — " + addr : "") + " (" + formType.replace(/ intake form.*/i,"") + ")" + " · Lead source: " + leadSource });
+        body: (agent === "samantha" ? "[Samantha] " : "") + who + (addr ? " — " + addr : "") + " (" + formType.replace(/ intake form.*/i,"") + ")" + " · Lead source: " + leadSource + (fields.crossSell ? " · ALSO QUOTE: " + fields.crossSell : "") });
     } catch(e){}
 
     // 2) Guaranteed email: raw intake + every uploaded document
-    const rawText = "NEW QUOTE REQUEST — "+formType+"\\n"+"Lead source: "+leadSource+"\\n\\n"+
+    const rawText = "NEW QUOTE REQUEST — "+formType+"\\n"+"Lead source: "+leadSource+"\\n"+(fields.crossSell?"ALSO QUOTE: "+fields.crossSell+"\\n":"")+"\\n"+
       Object.entries(fields).filter(([k,v])=>v).map(([k,v])=>k+": "+v).join("\\n")+
       "\\n\\nATTACHED DOCUMENTS: "+(files.map(f=>f.name).join(", ")||"none")+
       "\\n\\n(The AI Quote Summary follows in a separate email once processing completes.)";
